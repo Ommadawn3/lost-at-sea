@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LOST at Sea</title>
 <meta name="claude:search" content="LOST is a top-down exploration and cartography game prototype. You start in the middle of a large, randomly shaped island with cliffs, ravines and wide rivers you can only cross at fords and bridges, see three alien sculptures from above for a moment, then must find the glowing one on foot in the fog while drawing a map with pencil, path, hill and sticker tools. A friend then plays the same island using only your hand-drawn map. Smooth terrain with a satellite-photo style ground texture.">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/silkscreen@5/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/pixelify-sans@5/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/pixelify-sans@5/600.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/700.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geologica@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/silkscreen@5/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/dotgothic16@5/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/pixelify-sans@5/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/pixelify-sans@5/600.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/700.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geologica@5/600.css">
 <style>
 :root{color-scheme:dark;--bg:#070b10;--ink:#f3ead8;--dim:#b3a891;--torch:#ffb347;--glass:rgba(7,11,16,.74)}
 *{box-sizing:border-box;min-width:0}
@@ -89,6 +89,9 @@ body.nolabels #pins{display:none}
 <button class="pill" id="quitBtn" aria-label="Exit to menu">✕</button>
 <button class="pill" id="mapBtn" aria-label="Open the map (Space)" aria-expanded="false"><svg width="43" height="34" viewBox="0 0 43 34" fill="#e9dcc0" stroke="#b9a782" stroke-width="1.4" stroke-linejoin="round"><path d="M2 5l12-3 14 4 13-3v26l-13 3-14-4-12 3z"/><path d="M14 2v26M28 6v26" fill="none"/></svg></button>
 <div class="pill" id="hpPill"><span class="ic" id="heart3d"></span><span id="hpNum">100</span></div>
+<div id="mapHint" hidden><span class="hb" id="mapHintTx">View map here</span><i class="ha"></i></div>
+<div id="doneAsk" hidden><div class="daBox"><p class="daQ">Finished your map?</p><p class="daS">Player 2 will sail with what you drew.</p><div class="daBtns"><button class="mBtn" id="daNo">Keep drawing</button><button class="mBtn solid" id="daYes">I'm done</button></div></div></div>
+<button class="pill" id="lblPill" aria-pressed="true" aria-label="Show or hide labels"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5" fill="#fff"/></svg><span>Labels</span></button>
 <div class="pill" id="windPill"><span id="windArrow"></span><span><b id="windLbl">Light</b><br>Wind</span></div>
 <div class="rbtns" id="rbtns"><button class="mBtn solid big" id="againBtn">Next Game</button><button class="mBtn big" id="newBtn2">Try Again</button></div>
 <div id="toast" hidden></div>
@@ -249,8 +252,8 @@ body.split[data-phase=result] .rbtns{bottom:calc(50% + 16px)}
 /* ===== pixel layer ===== */
 :root{--p:4px}
 .mBtn,.card,.mInput,.pill,#toast,#resultCard,#doneBtn,.tools .grp,.pop,#closeSheet,.pop .sw,#colSw,.menu::before,.mTitle,.mH,.mTitle::before,.mTitle::after,.mH::before,.mH::after{border-radius:0!important;clip-path:polygon(0 calc(var(--p)*2),var(--p) calc(var(--p)*2),var(--p) var(--p),calc(var(--p)*2) var(--p),calc(var(--p)*2) 0,calc(100% - var(--p)*2) 0,calc(100% - var(--p)*2) var(--p),calc(100% - var(--p)) var(--p),calc(100% - var(--p)) calc(var(--p)*2),100% calc(var(--p)*2),100% calc(100% - var(--p)*2),calc(100% - var(--p)) calc(100% - var(--p)*2),calc(100% - var(--p)) calc(100% - var(--p)),calc(100% - var(--p)*2) calc(100% - var(--p)),calc(100% - var(--p)*2) 100%,calc(var(--p)*2) 100%,calc(var(--p)*2) calc(100% - var(--p)),var(--p) calc(100% - var(--p)),var(--p) calc(100% - var(--p)*2),0 calc(100% - var(--p)*2))}
-body{font-family:'Pixelify Sans',Inter,system-ui,sans-serif}
-.mTitle,.mH,.mBtn,.card b,.pill,#resTitle,#doneBtn,.tools .cell b,.tools .stkHead,.mBack,#resScore{font-family:Silkscreen,'Pixelify Sans',monospace!important;text-transform:uppercase;-webkit-font-smoothing:none;font-smooth:never}
+body{font-family:'DotGothic16','Pixelify Sans',Inter,system-ui,sans-serif}
+.mTitle,.mH,.mBtn,.card b,.pill,#resTitle,#doneBtn,.tools .cell b,.tools .stkHead,.mBack,#resScore{font-family:Silkscreen,'DotGothic16','Pixelify Sans',monospace!important;text-transform:uppercase;-webkit-font-smoothing:none;font-smooth:never}
 .panel{background:#121a1f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' shape-rendering='crispEdges'%3E%3Cpath d='M14 10h4v4h4v4h-4v4h-4v-4h-4v-4h4zM46 42h4v4h4v4h-4v4h-4v-4h-4v-4h4z' fill='%23ffffff' fill-opacity='.035'/%3E%3C/svg%3E") 0 0/64px 64px!important}
 .uline{display:none!important}
 /* framed menu panel with a ribbon heading */
@@ -276,7 +279,7 @@ body{font-family:'Pixelify Sans',Inter,system-ui,sans-serif}
 .mBtn.solid:active{box-shadow:inset 0 -3px 0 #9eacb3}
 .mBack{font-size:13px;color:#8fa0a8;text-decoration:none;margin-top:18px}.mBack:hover{color:#fff}
 .mNote{color:#8fa0a8}
-.mInput{--p:4px;border:0!important;background:#0b1114!important;box-shadow:inset 0 5px 0 rgba(0,0,0,.5),inset 0 -3px 0 rgba(255,255,255,.08);font-family:'Pixelify Sans',monospace}
+.mInput{--p:4px;border:0!important;background:#0b1114!important;box-shadow:inset 0 5px 0 rgba(0,0,0,.5),inset 0 -3px 0 rgba(255,255,255,.08);font-family:'DotGothic16','Pixelify Sans',monospace}
 /* difficulty cards */
 .card{--p:6px;border:0!important;background:#24323a;box-shadow:inset 0 -9px 0 #141d22,inset 0 5px 0 rgba(255,255,255,.08);min-height:clamp(150px,30vh,300px);padding:34px 22px 40px;transition:transform .08s,background-color .12s}
 .card b{font-size:clamp(22px,3vw,30px)!important}.card span{color:#b8c6cc;font-size:16px}
@@ -306,7 +309,7 @@ body{font-family:'Pixelify Sans',Inter,system-ui,sans-serif}
 .menu::before{background:#1c272e;box-shadow:inset 0 6px 0 rgba(255,255,255,.08),inset 0 -10px 0 rgba(0,0,0,.4),0 0 0 100vmax transparent}
 #start .menu::before,#invite .menu::before{background:rgba(22,31,37,.92)}
 @media (max-width:600px){.ribbon{margin:0 -10px!important}.ribbon::before,.ribbon::after{width:18px}.ribbon::before{left:-12px}.ribbon::after{right:-12px}.panel{padding:24px 22px}}
-#resultCard p,#toast,.mInput,.mText,.mSub,.mList,.mNote,.mErr,.card span{font-family:'Pixelify Sans',Inter,sans-serif!important}
+#resultCard p,#toast,.mInput,.mText,.mSub,.mList,.mNote,.mErr,.card span{font-family:'DotGothic16','Pixelify Sans',Inter,sans-serif!important}
 /* parchment ribbons + map furniture */
 .ribbon .mTitle,.ribbon .mH{background:var(--parch) center/100% 100% no-repeat!important;image-rendering:pixelated;color:#3b2a17!important;box-shadow:inset 0 -6px 0 #8f7550,inset 0 4px 0 rgba(255,250,230,.35)!important;text-shadow:0 2px 0 rgba(255,245,220,.45)}
 .ribbon::before,.ribbon::after{background:#a88c60!important;box-shadow:inset 0 -6px 0 #74593a!important}
@@ -347,6 +350,80 @@ body{font-family:'Pixelify Sans',Inter,system-ui,sans-serif}
 .stkGrp,#stLeft{display:none!important}
 .tools,.sheetBar,#sheet{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 @media (max-width:600px){#szIn{width:84px}.tools .szCell{padding:6px 10px 8px}}
+/* ===== phone layout (anything narrower than the desktop split) ===== */
+body:not(.mob) .mobOnly,body.mob .deskOnly,body.mob .szGrp,body.mob .lineGrp{display:none!important}
+#closeSheet .globeIc,body.mob #closeSheet .arrowIc{display:none}body.mob #closeSheet .globeIc{display:block}
+#mapHint{position:fixed;right:12px;bottom:100px;z-index:5;padding:10px 16px 12px;background:rgba(19,27,32,.92);color:#fff;font:15px 'DotGothic16','Pixelify Sans',sans-serif;clip-path:polygon(0 4px,4px 4px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px));box-shadow:inset 0 -4px 0 rgba(0,0,0,.4);pointer-events:none;animation:hintBob 1.6s steps(2) infinite}
+#mapHint::after{content:'';position:fixed;right:36px;bottom:88px;width:16px;height:12px;background:rgba(19,27,32,.92);clip-path:polygon(0 0,100% 0,100% 4px,75% 4px,75% 8px,62% 8px,62% 12px,38% 12px,38% 8px,25% 8px,25% 4px,0 4px)}
+@keyframes hintBob{50%{transform:translateY(-3px)}}
+#mapHint[hidden],body:not(.mob) #mapHint,body.mapOpen #mapHint{display:none!important}
+body.mob .pill{height:46px!important;font-size:22px!important;--p:4px}
+body.mob #quitBtn{top:12px!important;left:12px!important;width:46px!important;font-size:18px!important}
+body.mob #tPill{top:12px!important;left:64px!important;min-width:78px!important;padding:0 12px!important}
+body.mob #hpPill{top:12px!important;right:12px!important;left:auto!important;bottom:auto!important;min-width:100px!important;padding:0 12px 0 4px!important}
+body.mob #hpPill .ic,body.mob #heart3d{width:40px!important;height:40px!important}
+body.mob #windPill{bottom:22px!important;left:14px!important;right:auto!important;min-width:100px!important;font-size:12px!important;padding:0 12px 0 6px!important;gap:6px!important}
+body.mob #windArrow{width:34px!important;height:34px!important}
+body.mob #mapBtn,body.mob #closeSheet{--p:10px;position:fixed!important;top:auto!important;left:auto!important;right:14px!important;bottom:18px!important;width:64px!important;height:64px!important;border-radius:0!important}
+body.mob #mapBtn svg{width:36px!important}
+body.mob[data-phase=draw]:not(.mapOpen) #mapBtn,body.mob[data-phase=result]:not(.mapOpen) #mapBtn{display:flex!important}
+body.mob.mapOpen #mapBtn,body.mob.mapOpen #hpPill,body.mob.mapOpen #windPill{display:none!important}
+body.mob.mapOpen #quitBtn,body.mob.mapOpen #tPill{z-index:7!important}
+body.mob[data-phase=draw] #closeSheet{display:flex!important}
+body.mob #closeSheet{z-index:7;align-items:center;justify-content:center;background:#eadfc3!important;box-shadow:inset 0 -5px 0 #b59d72!important;clip-path:polygon(66.667% 0%,66.667% 5.556%,77.778% 5.556%,77.778% 11.111%,83.333% 11.111%,83.333% 16.667%,88.889% 16.667%,88.889% 22.222%,94.444% 22.222%,94.444% 27.778%,97.222% 27.778%,97.222% 33.333%,97.222% 33.333%,97.222% 38.889%,100% 38.889%,100% 44.444%,100% 44.444%,100% 50%,100% 50%,100% 55.556%,100% 55.556%,100% 61.111%,97.222% 61.111%,97.222% 66.667%,97.222% 66.667%,97.222% 72.222%,94.444% 72.222%,94.444% 77.778%,88.889% 77.778%,88.889% 83.333%,83.333% 83.333%,83.333% 88.889%,77.778% 88.889%,77.778% 94.444%,66.667% 94.444%,66.667% 100%,33.333% 100%,33.333% 94.444%,22.222% 94.444%,22.222% 88.889%,16.667% 88.889%,16.667% 83.333%,11.111% 83.333%,11.111% 77.778%,5.556% 77.778%,5.556% 72.222%,2.778% 72.222%,2.778% 66.667%,2.778% 66.667%,2.778% 61.111%,0% 61.111%,0% 55.556%,0% 55.556%,0% 50%,0% 50%,0% 44.444%,0% 44.444%,0% 38.889%,2.778% 38.889%,2.778% 33.333%,2.778% 33.333%,2.778% 27.778%,5.556% 27.778%,5.556% 22.222%,11.111% 22.222%,11.111% 16.667%,16.667% 16.667%,16.667% 11.111%,22.222% 11.111%,22.222% 5.556%,33.333% 5.556%,33.333% 0%)!important}
+body.mob #mapBtn{clip-path:polygon(66.667% 0%,66.667% 5.556%,77.778% 5.556%,77.778% 11.111%,83.333% 11.111%,83.333% 16.667%,88.889% 16.667%,88.889% 22.222%,94.444% 22.222%,94.444% 27.778%,97.222% 27.778%,97.222% 33.333%,97.222% 33.333%,97.222% 38.889%,100% 38.889%,100% 44.444%,100% 44.444%,100% 50%,100% 50%,100% 55.556%,100% 55.556%,100% 61.111%,97.222% 61.111%,97.222% 66.667%,97.222% 66.667%,97.222% 72.222%,94.444% 72.222%,94.444% 77.778%,88.889% 77.778%,88.889% 83.333%,83.333% 83.333%,83.333% 88.889%,77.778% 88.889%,77.778% 94.444%,66.667% 94.444%,66.667% 100%,33.333% 100%,33.333% 94.444%,22.222% 94.444%,22.222% 88.889%,16.667% 88.889%,16.667% 83.333%,11.111% 83.333%,11.111% 77.778%,5.556% 77.778%,5.556% 72.222%,2.778% 72.222%,2.778% 66.667%,2.778% 66.667%,2.778% 61.111%,0% 61.111%,0% 55.556%,0% 55.556%,0% 50%,0% 50%,0% 44.444%,0% 44.444%,0% 38.889%,2.778% 38.889%,2.778% 33.333%,2.778% 33.333%,2.778% 27.778%,5.556% 27.778%,5.556% 22.222%,11.111% 22.222%,11.111% 16.667%,16.667% 16.667%,16.667% 11.111%,22.222% 11.111%,22.222% 5.556%,33.333% 5.556%,33.333% 0%)!important}
+body.mob #sheet{left:0!important;right:0!important;top:0!important;bottom:0!important;width:auto!important;height:auto!important;filter:none!important}
+body.mob .sheetBar{position:absolute;top:12px!important;left:0!important;right:12px!important;height:46px;display:block!important}
+body.mob #doneBtn{position:absolute;top:0;left:152px;min-height:46px!important;height:46px;padding:6px 16px 12px!important;font-size:16px!important}
+body.mob .sgrp{position:absolute;top:0;right:0;gap:4px!important}
+body.mob .sgrp button{width:46px!important;height:46px!important}
+body.mob .sgrp svg{width:22px!important;height:22px!important}
+body.mob .tools{left:14px!important;right:92px!important;bottom:18px!important;flex-wrap:nowrap!important;gap:10px!important;align-items:flex-end}
+body.mob .tools .grp{flex:none}
+body.mob .tools .cell{min-width:56px!important;height:62px;padding:4px 6px 9px!important;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+body.mob .tools .cell b{font-size:10px!important}
+body.mob .tools .cell svg{width:30px;height:30px}
+body.mob .tools .colSw{width:30px;height:30px;display:block;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+body.mob .pop{left:0!important;right:auto;bottom:calc(100% + 12px)!important;max-width:calc(100vw - 28px);flex-wrap:wrap}
+#popSize{align-items:center;gap:12px}#szIn2{-webkit-appearance:none;appearance:none;width:170px;height:8px;background:#c9b58c;border-radius:0;box-shadow:inset 0 2px 0 rgba(60,40,20,.35)}
+#szIn2::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:28px;background:#3b2a17;border:0;border-radius:0;box-shadow:inset 0 -4px 0 #1f160b}
+#szIn2::-moz-range-thumb{width:20px;height:28px;background:#3b2a17;border:0;border-radius:0}
+#popStyle .opt{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 12px 8px;background:transparent;border:0;font:11px Silkscreen,monospace;color:#3b2a17}
+#popStyle .opt[aria-pressed=true]{background:rgba(90,60,30,.18)!important;color:#3b2a17!important}
+#popStyle svg{stroke:#3b2a17}
+body.mob #szDot2{display:block}
+/* tooltip, done-ask, labels pill, finer round buttons */
+#mapHint{all:unset;position:fixed;right:14px;bottom:96px;z-index:5;display:block;opacity:0;transform:translateY(6px);transition:opacity .6s,transform .6s;pointer-events:none}
+#mapHint.on{opacity:1;transform:none}
+#mapHint .hb{display:block;padding:10px 16px 13px;background:#131b20;color:#fff;font:15px 'DotGothic16','Pixelify Sans',sans-serif;white-space:nowrap;clip-path:polygon(0 4px,4px 4px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px));box-shadow:inset 0 -4px 0 #0a0f12}
+#mapHint .ha{position:absolute;right:24px;bottom:-12px;width:16px;height:12px;background:#0a0f12;clip-path:polygon(0 0,100% 0,100% 4px,75% 4px,75% 8px,62.5% 8px,62.5% 12px,37.5% 12px,37.5% 8px,25% 8px,25% 4px,0 4px)}
+#mapHint::after{content:none!important}
+#mapHint[hidden],body:not(.mob) #mapHint,body.mapOpen #mapHint{display:none!important}
+body.mob #doneBtn{display:none!important}
+body.mob[data-phase=draw] #tPill{cursor:pointer}
+body.mob[data-phase=draw] #tPill::after{content:'';width:10px;height:6px;margin-left:8px;border:solid #9fd5a5;border-width:0 0 3px 3px;transform:rotate(-45deg) translateY(-2px)}
+#doneAsk{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:rgba(6,9,12,.6);padding:20px}
+#doneAsk[hidden]{display:none}
+#doneAsk .daBox{--p:6px;position:relative;width:min(360px,100%);padding:26px 22px 24px;background:#1c272e;color:#fff;text-align:center;box-shadow:inset 0 6px 0 rgba(255,255,255,.08),inset 0 -10px 0 rgba(0,0,0,.4);clip-path:polygon(0 12px,6px 12px,6px 6px,12px 6px,12px 0,calc(100% - 12px) 0,calc(100% - 12px) 6px,calc(100% - 6px) 6px,calc(100% - 6px) 12px,100% 12px,100% calc(100% - 12px),calc(100% - 6px) calc(100% - 12px),calc(100% - 6px) calc(100% - 6px),calc(100% - 12px) calc(100% - 6px),calc(100% - 12px) 100%,12px 100%,12px calc(100% - 6px),6px calc(100% - 6px),6px calc(100% - 12px),0 calc(100% - 12px))}
+#doneAsk .daQ{margin:0 0 8px;font:20px Silkscreen,monospace;text-transform:uppercase}
+#doneAsk .daS{margin:0 0 22px;color:#b8c6cc;font:15px 'DotGothic16',sans-serif}
+#doneAsk .daBtns{display:flex;gap:12px}#doneAsk .mBtn{flex:1;min-height:52px!important;font-size:15px!important;padding:10px 8px 16px}
+#lblPill{display:none;position:fixed;z-index:3;gap:8px;align-items:center;justify-content:center;color:#fff;font:13px Silkscreen,monospace!important;text-transform:uppercase;cursor:pointer}
+#lblPill[aria-pressed=false]{opacity:.6}#lblPill[aria-pressed=false] span{text-decoration:line-through}
+body.mob[data-phase=draw]:not(.mapOpen) #lblPill,body.mob[data-phase=result]:not(.mapOpen) #lblPill{display:flex!important;top:12px;right:12px;height:46px;padding:0 14px 4px;font-size:12px!important}
+body.mob #mapBtn,body.mob #closeSheet{width:72px!important;height:72px!important;right:12px!important;bottom:14px!important;box-shadow:inset 0 -6px 0 rgba(0,0,0,.35),inset 0 4px 0 rgba(255,255,255,.12)!important}
+body.mob #mapBtn{background:#1f2b32!important}
+body.mob #closeSheet{box-shadow:inset 0 -6px 0 #b59d72,inset 0 4px 0 rgba(255,255,255,.5)!important}
+body.mob #mapBtn:active,body.mob #closeSheet:active{transform:translateY(2px)}
+body.mob #mapHint{bottom:100px;right:12px}body.mob #mapHint .ha{right:28px}
+body.mob .tools{right:100px!important}
+/* no tap flash / text selection / long-press menu on phones (inputs stay selectable) */
+html,body,*{-webkit-tap-highlight-color:transparent}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+#view,canvas{touch-action:none}
+body.mob #quitBtn.arm{width:auto!important;min-width:46px;padding:0 14px 3px!important;font-size:15px!important;white-space:nowrap}
+#quitBtn.arm{white-space:nowrap}
 @media (max-width:600px){.menu::before{--p:4px}.card{min-height:110px;padding:22px 18px 28px}.mBtn{min-height:52px}}
 </style>
 <section id="sheet" aria-label="Your map" aria-hidden="true">
@@ -354,7 +431,7 @@ body{font-family:'Pixelify Sans',Inter,system-ui,sans-serif}
   <canvas id="draw"></canvas>
   <div class="sheetBar">
     <button id="doneBtn">Done</button>
-    <button id="closeSheet" aria-label="Close map"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20M14 4l8 8-8 8"/></svg></button>
+    <button id="closeSheet" aria-label="Close map"><svg class="globeIc" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#3b2a17" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M4 8.5c3 .5 4 2 3.5 4S9 15 10 17.5M13 3c-.5 2 1 3 2.5 3.5S17 9 19.5 9M14 21c0-2 1-3 2.5-3.5s2-2 1.5-3.5"/></svg><svg class="arrowIc" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20M14 4l8 8-8 8"/></svg></button>
     <span id="drawTime" hidden></span><button id="clearBtn" hidden></button>
     <div class="sgrp"><button id="undoBtn" aria-label="Undo (Ctrl or Cmd + Z)"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6L5 13l7 7"/><path d="M5 13h15a8 8 0 0 1 0 16h-6"/></svg></button><button id="redoBtn" aria-label="Redo"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 6l7 7-7 7"/><path d="M29 13H14a8 8 0 0 0 0 16h6"/></svg></button></div>
   </div>
@@ -408,7 +485,7 @@ body{font-family:'Pixelify Sans',Inter,system-ui,sans-serif}
     <div class="ribbon"><h2 class="mTitle">You’ve been invited</h2></div>
     <ul class="mList"><li id="invTime">Follow your friend’s map to reach the beacon in 5 min.</li><li>Watch out for hazards (sharks, storms, vortexes)</li><li>Don’t damage your ship!</li></ul>
     <div class="mBtns"><button class="mBtn solid big" id="walkBtn">START</button></div>
-    <p class="mNote">WASD, arrow keys, or hold on screen to steer · Space opens the map</p>
+    <p class="mNote" id="ctlNote">WASD, arrow keys, or hold on screen to steer · Space opens the map</p>
   </div>
 </section>
 
@@ -849,7 +926,7 @@ function buildReflection(){refl.clear();const c=rig.clone(true);c.traverse(o=>{i
 // wake ribbon behind the boat
 const WAKE_N=46,wakeP=[];const wakeGeo=new THREE.BufferGeometry();wakeGeo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(WAKE_N*2*3),3));wakeGeo.setAttribute('aA',new THREE.BufferAttribute(new Float32Array(WAKE_N*2),1));{const sv=new Float32Array(WAKE_N*2);for(let i=0;i<WAKE_N;i++){sv[i*2]=0;sv[i*2+1]=1}wakeGeo.setAttribute('aS',new THREE.BufferAttribute(sv,1))}
 {const ix=[];for(let i=0;i<WAKE_N-1;i++){const a=i*2;ix.push(a,a+1,a+2,a+2,a+1,a+3)}wakeGeo.setIndex(ix)}
-const wake=new THREE.Mesh(wakeGeo,new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,vertexShader:`attribute float aA;attribute float aS;varying float vA;varying float vS;void main(){vA=aA;vS=aS;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`varying float vA;varying float vS;void main(){float e=abs(vS*2.-1.);gl_FragColor=vec4(.86,.9,.9,vA*(.12+.88*pow(e,4.)));}`}));
+const wake=new THREE.Mesh(wakeGeo,new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,vertexShader:`attribute float aA;attribute float aS;varying float vA;varying float vS;varying vec2 vW;void main(){vA=aA;vS=aS;vec4 w=modelMatrix*vec4(position,1.);vW=w.xz;gl_Position=projectionMatrix*viewMatrix*w;}`,fragmentShader:`varying float vA;varying float vS;varying vec2 vW;float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}void main(){vec2 c=floor(vW/.7);float e=abs(vS*2.-1.);float a=vA*(.25+.75*pow(e,2.));if(h(c)>a*1.6)discard;gl_FragColor=vec4(.88,.92,.92,a>.35?.85:.55);}`}));
 wake.frustumCulled=false;wake.renderOrder=5;
 const legL=new THREE.Group(),legR=legL,armL=legL,armR=legL;
 scene.add(player);scene.add(refl,wake);buildReflection();
@@ -1372,8 +1449,12 @@ function buildWorld(sd){
    for(let t=0,tries=0;t<4000&&tries<8;t++){const k=Math.floor(r()*VN);if(H[k]<-10&&!OUT[k]&&!(dist0&&dist0[k]>=0)){tries++;const dd=bfs(k);let c=0;for(let q=0;q<VN;q+=7)if(dd[q]>=0)c++;if(c>od){od=c;dist0=dd}if(od>wn*.5)break}}}
   const nearLand=(x,z,R)=>{for(let a=0;a<12;a++){if(heightAt(x+Math.cos(a/12*TAU)*R,z+Math.sin(a/12*TAU)*R)>.6)return a/12*TAU}return null};
   spawn={x:0,z:0,yaw:0};let spawnA=0,dist=null,bpos=null;
+  // the boat must start in clear water with an open lane out to sea (no coves, no hull on the sand)
+  const openStart=(x,z,a,lane)=>{if(heightAt(x,z)>-2.2)return false;for(const rr of[3.5,7])for(let q=0;q<10;q++){const b=q/10*TAU;if(heightAt(x+Math.cos(b)*rr,z+Math.sin(b)*rr)>-1.1)return false}
+    const e=a+Math.PI;for(const off of[-.4,0,.4])for(let d=8;d<=lane;d+=3)if(heightAt(x+Math.cos(e+off)*d,z+Math.sin(e+off)*d)>-1.4)return false;
+    let land=0;for(let q=0;q<16;q++){const b=q/16*TAU;if(heightAt(x+Math.cos(b)*26,z+Math.sin(b)*26)>.2)land++}return land<=6};
   {const pool=[];
-   for(let pass=0;pass<3&&pool.length<40;pass++)for(let t=0;t<20000&&pool.length<200;t++){const x=(r()-.5)*S*.86,z=(r()-.5)*S*.86,k=nodeAt(x,z);if(!dist0||dist0[k]<0||H[k]>-1.5||H[k]<-6)continue;const a=nearLand(x,z,pass>1?16:11);if(a===null)continue;
+   for(let pass=0;pass<3&&pool.length<40;pass++)for(let t=0;t<20000&&pool.length<200;t++){const x=(r()-.5)*S*.86,z=(r()-.5)*S*.86,k=nodeAt(x,z);if(!dist0||dist0[k]<0||H[k]>-1.5||H[k]<-6)continue;const a=nearLand(x,z,pass>1?20:15);if(a===null||!openStart(x,z,a,pass>1?24:42))continue;
      const I=isles[IDX[nodeAt(x+Math.cos(a)*11,z+Math.sin(a)*11)]];if(pass<2&&(!I||I.kind==='tiny'))continue;const c=Math.max(Math.abs(x),Math.abs(z));if(c<S*(pass?.22:.3))continue;pool.push({x,z,a,c})}
    for(let i=pool.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
    let best=null,bestD=-1;
@@ -1383,9 +1464,10 @@ function buildWorld(sd){
    if(best){const p=best.p;spawn.x=p.x;spawn.z=p.z;spawnA=p.a;spawn.yaw=Math.atan2(-Math.cos(p.a),-Math.sin(p.a));dist=best.d;bpos=best.far}}
   const st=nodeAt(spawn.x,spawn.z);if(!dist)dist=bfs(st);
   {const g=new THREE.Group(),dx=Math.cos(spawnA),dz=Math.sin(spawnA);
-   for(let d=-2;d<=12;d+=1.6){const x=spawn.x+dx*d,z=spawn.z+dz*d;const pl=new THREE.Mesh(own(new THREE.BoxGeometry(1.5,.25,3.2)),matPlank);pl.position.set(x+dz*3.4,.9,z-dx*3.4);pl.rotation.y=-spawnA+Math.PI/2;pl.castShadow=pl.receiveShadow=true;g.add(pl);
+   let dockL=12;for(let d=4;d<34;d+=1){if(heightAt(spawn.x+dx*d,spawn.z+dz*d)>.3){dockL=d+2;break}}
+   for(let d=-2;d<=dockL;d+=1.6){const x=spawn.x+dx*d,z=spawn.z+dz*d;const pl=new THREE.Mesh(own(new THREE.BoxGeometry(1.5,.25,3.2)),matPlank);pl.position.set(x+dz*3.4,.9,z-dx*3.4);pl.rotation.y=-spawnA+Math.PI/2;pl.castShadow=pl.receiveShadow=true;g.add(pl);
      if(Math.round(d/1.6)%2===0)for(const s of[-1,1]){const po=new THREE.Mesh(own(new THREE.CylinderGeometry(.18,.2,4,6)),matWood);po.position.set(x+dz*(3.4+s*1.5),-1,z-dx*(3.4+s*1.5));g.add(po)}}
-   const hx=spawn.x+dx*20,hz=spawn.z+dz*20,hy=Math.max(heightAt(hx,hz),.5);
+   const hx=spawn.x+dx*(dockL+8),hz=spawn.z+dz*(dockL+8),hy=Math.max(heightAt(hx,hz),.5);
    const hut=new THREE.Mesh(own(new THREE.BoxGeometry(4,2.6,3.4)),matTent);hut.position.set(hx,hy+1.3,hz);hut.castShadow=true;g.add(hut);
    const roof=new THREE.Mesh(own(facet(new THREE.ConeGeometry(3.4,1.8,4))),matWood);roof.position.set(hx,hy+3.5,hz);roof.rotation.y=Math.PI/4;roof.castShadow=true;g.add(roof);
    world.add(g);
@@ -1590,8 +1672,8 @@ let phase='title',items=[],cur=null,tool='pen',weight=3,inkCol='ink',tLeft=DRAW_
 const MAP_AR=4/3;
 // old-map parchment, drawn at 1 texel per 4 screen px so it reads as pixel art
 const parchCache=new Map();
-function parchment(w,h,plain){
-  const PX=4,cw=Math.max(8,Math.ceil(w/PX)),ch=Math.max(8,Math.ceil(h/PX)),key=cw+'x'+ch+(plain?'p':'');if(parchCache.has(key))return parchCache.get(key);
+function parchment(w,h,plain,bare){
+  const PX=4,cw=Math.max(8,Math.ceil(w/PX)),ch=Math.max(8,Math.ceil(h/PX)),key=cw+'x'+ch+(plain?'p':'')+(bare?'b':'');if(parchCache.has(key))return parchCache.get(key);
   const c=document.createElement('canvas');c.width=cw;c.height=ch;const x=c.getContext('2d'),im=x.createImageData(cw,ch),d=im.data,rr=mulberry(11),nz=makeNoise(mulberry(5));
   const pal=[[222,206,168],[213,195,154],[203,183,141],[190,168,125],[172,148,106],[146,121,84],[92,68,42]];
   const tear=(n,o)=>{const a=[];for(let i=0;i<n;i++)a.push(plain?0:Math.max(0,Math.floor(nz(i*.21,o)*3.4+(rr()<.07?1:0)-.4)));return a};
@@ -1608,7 +1690,7 @@ function parchment(w,h,plain){
   // a few tea stains
   if(!plain)for(let n=0;n<3;n++){const sx=rr()*cw,sy=rr()*ch,sr=4+rr()*8;for(let y=Math.floor(sy-sr);y<sy+sr;y++)for(let x_=Math.floor(sx-sr);x_<sx+sr;x_++){if(x_<0||y<0||x_>=cw||y>=ch)continue;const dd=Math.hypot(x_-sx,y-sy);if(Math.abs(dd-sr*.8)<.9){const o=(y*cw+x_)*4;if(d[o+3]){d[o]-=18;d[o+1]-=20;d[o+2]-=22}}}}
   x.putImageData(im,0,0);
-  if(!plain){// pixel corner brackets like an old chart
+  if(!plain&&!bare){// pixel corner brackets like an old chart
     x.fillStyle='rgb(92,68,42)';const I=6,Lg=Math.min(14,Math.floor(Math.min(cw,ch)/6));
     for(const [cx,cy,sx,sy] of[[I,I,1,1],[cw-1-I,I,-1,1],[I,ch-1-I,1,-1],[cw-1-I,ch-1-I,-1,-1]]){
       for(let k=0;k<Lg;k++){x.fillRect(cx+sx*k,cy,1,1);x.fillRect(cx,cy+sy*k,1,1)}
@@ -1653,8 +1735,11 @@ function buildTools(){
   const LINE=[['pen','Solid','<path d="M3 14c4-6 7 4 10-2s5-8 8-6" stroke-width="3"/>'],['path','Dotted','<path d="M3 14c4-6 7 4 10-2s5-8 8-6" stroke-width="3" stroke-dasharray="1 4.5"/>']];
   $('tools').innerHTML=
     `<div class="pop" id="popColor" hidden>${Object.entries(INKS).map(([k,[n,c]])=>`<button class="sw" data-ink="${k}" aria-label="${n}" style="background:${c}"></button>`).join('')}</div>`
+   +`<div class="pop" id="popSize" hidden><input id="szIn2" type="range" min="1" max="30" step="1" value="3" aria-label="Stroke size"><span class="szBox"><span id="szDot2"></span></span></div>`
+   +`<div class="pop" id="popStyle" hidden>${LINE.map(([k,n,svg])=>`<button class="opt" data-style="${k}" aria-label="${n} line">${ic(svg,34)}<b>${n}</b></button>`).join('')}</div>`
+   +`<div class="grp mobOnly"><button class="cell" data-pop="popSize" aria-expanded="false"><b>SIZE</b>${ic('<path d="M3 15c3-7 5 3 8-3s4-7 7-4" stroke-width="4.5"/>',34)}</button><button class="cell" data-pop="popColor" aria-expanded="false"><b>COLOR</b><i class="colSw"></i></button><button class="cell" data-pop="popStyle" aria-expanded="false"><b>STYLE</b><span class="styleNow"></span></button></div>`
    +`<div class="grp szGrp"><label class="szCell"><b>SIZE</b><span class="szRow"><input id="szIn" type="range" min="1" max="30" step="1" value="3" aria-label="Stroke size"><span class="szBox"><span id="szDot"></span></span></span></label></div>`
-   +`<div class="grp"><button class="cell" data-pop="popColor" aria-expanded="false"><b>COLOR</b><i id="colSw"></i></button></div>`
+   +`<div class="grp deskOnly"><button class="cell" data-pop="popColor" aria-expanded="false"><b>COLOR</b><i id="colSw" class="colSw"></i></button></div>`
    +`<div class="grp lineGrp">${LINE.map(([k,n,svg])=>`<button class="cell" data-style="${k}" aria-label="${n} line"><b>${n}</b>${ic(svg,38)}</button>`).join('')}</div>`
    +`<div class="grp"><button class="cell" id="eraseTog"><b id="eraseLbl">Eraser</b><span id="eraseIc">${ERASER_IC}</span></button></div>`
    +'<span id="stLeft" hidden></span><span id="styleIc" hidden></span>';
@@ -1666,7 +1751,8 @@ function buildTools(){
     if(b.id==='eraseTog'){closePops();setTool(tool==='erase'?lastDraw:'erase');return}
     if(b.dataset.st){closePops();setTool('st:'+b.dataset.st)}};
   const sz=$('szIn'),dot=$('szDot'),upd=()=>{weight=+sz.value;const d=Math.max(4,Math.min(26,weight));dot.style.width=dot.style.height=d+'px';dot.style.background=INKS[inkCol][1]};
-  sz.oninput=upd;upd();
+  const sz2=$('szIn2'),upd2=()=>{sz2.value=sz.value;const d=Math.max(4,Math.min(26,weight)),d2=$('szDot2');d2.style.width=d2.style.height=d+'px';d2.style.background=dot.style.background};
+  sz.oninput=()=>{upd();upd2()};sz2.oninput=()=>{sz.value=sz2.value;upd();upd2()};upd();upd2();
 }
 buildTools();
 const stickersLeft=()=>STICKER_MAX-items.filter(i=>i.t==='st').length;
@@ -1675,10 +1761,11 @@ function setTool(t){
   $('tools').querySelectorAll('[data-ink]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ink===inkCol));
   $('tools').querySelectorAll('[data-style]').forEach(b=>b.setAttribute('aria-pressed',tool!=='erase'&&b.dataset.style===lastDraw));
   $('tools').querySelectorAll('[data-st]').forEach(b=>b.setAttribute('aria-pressed','st:'+b.dataset.st===t));
-  $('colSw').style.background=INKS[inkCol][1];
+  document.querySelectorAll('.colSw').forEach(e=>e.style.background=INKS[inkCol][1]);
+  document.querySelectorAll('.styleNow').forEach(e=>e.innerHTML=`<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#3b2a17" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14c4-6 7 4 10-2s5-8 8-6" stroke-width="3"${lastDraw==='path'?' stroke-dasharray="1 4.5"':''}/></svg>`);
   $('styleIc').innerHTML=`<svg width="40" height="34" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round">${(STYLES.find(x=>x[0]===lastDraw)||STYLES[0])[2]}</svg>`;
   $('eraseLbl').textContent=t==='erase'?'Pencil':'Eraser';$('eraseIc').innerHTML=t==='erase'?PENCIL_IC:ERASER_IC;
-  const dot=$('szDot');if(dot)dot.style.background=t==='erase'?'#fff':INKS[inkCol][1];
+  const dot=$('szDot');if(dot)dot.style.background=t==='erase'?'#fff':INKS[inkCol][1];const d2=$('szDot2');if(d2)d2.style.background=dot?dot.style.background:'';
   dc.classList.toggle('eraser',t==='erase');dc.classList.toggle('stamp',t.startsWith('st:'));
   drawUI();
 }
@@ -1733,20 +1820,25 @@ function undo(){if(!canDraw()||!items.length)return;redoStack.push(items.pop());
 function redo(){if(!canDraw()||!redoStack.length)return;items.push(redoStack.pop());cur=null;redraw();drawUI()}
 function layoutDraw(){
   const sw=sheet.clientWidth,sh=sheet.clientHeight;if(!sw)return;
-  {const u=`url(${parchment(sw,sh)})`;if(sheet.style.backgroundImage!==u){sheet.style.backgroundImage=u;sheet.style.backgroundSize='100% 100%';sheet.style.backgroundRepeat='no-repeat'}}
+  {const u=`url(${parchment(sw,sh,false,document.body.classList.contains('mob'))})`;if(sheet.style.backgroundImage!==u){sheet.style.backgroundImage=u;sheet.style.backgroundSize='100% 100%';sheet.style.backgroundRepeat='no-repeat'}}
   if(phase==='draw'){mapAR=sw/sh;Object.assign(dc.style,{width:sw+'px',height:sh+'px',left:'0px',top:'0px'})}
   else{const top=64,aw=sw-16,ah=sh-top-8,w=Math.max(60,Math.min(aw,ah*mapAR)),h=w/mapAR;
     Object.assign(dc.style,{width:w+'px',height:h+'px',left:(sw-w)/2+'px',top:(top+Math.max(0,ah-h)/2)+'px'})}
   sizeDraw();
 }
 const wide=()=>matchMedia('(min-width:800px) and (min-aspect-ratio:5/4)').matches;
-const split=()=>phase==='draw'||(phase==='result'&&wide());
+const split=()=>(phase==='draw'||phase==='result')&&wide(),mob=()=>!wide();
 function setSheet(open){
   if(split())open=true;
   sheet.classList.toggle('open',open);document.body.classList.toggle('mapOpen',open);
   if(phase==='walk'){const side=open&&wide();if(side!==document.body.classList.contains('split')){document.body.classList.toggle('split',side);resize()}}sheet.setAttribute('aria-hidden',!open);$('mapBtn').setAttribute('aria-expanded',open);
-  if(open){ptr=null;requestAnimationFrame(layoutDraw)}
+  if(open){ptr=null;requestAnimationFrame(layoutDraw);hideHint()}
 }
+let hintT=0,hintT2=0;function hideHint(){const h=$('mapHint');h.classList.remove('on');clearTimeout(hintT);clearTimeout(hintT2);hintT2=setTimeout(()=>h.hidden=true,650)}
+function showHint(){const h=$('mapHint');clearTimeout(hintT);clearTimeout(hintT2);if(!mob()||!(phase==='draw'||phase==='walk')){h.hidden=true;h.classList.remove('on');return}$('mapHintTx').textContent=phase==='draw'?'Draw map here':'View map here';h.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>h.classList.add('on')));hintT=setTimeout(hideHint,5000)}
+// phones: no Done button; tap the timer to finish drawing
+$('tPill').onclick=()=>{if(phase==='draw'&&mob()){$('doneAsk').hidden=false}};$('daNo').onclick=()=>$('doneAsk').hidden=true;$('daYes').onclick=()=>{$('doneAsk').hidden=true;$('doneBtn').click()};
+$('lblPill').onclick=()=>{$('labelsBtn').click();$('lblPill').setAttribute('aria-pressed',labelsOn)};
 function drawUI(){
   const timed=phase==='draw'||phase==='walk',low=timed&&tLeft<=10;
   const txt=timed?fmt(Math.ceil(tLeft)):'';
@@ -1828,11 +1920,13 @@ function placePins(){
 function setPhase(p){
   phase=p;document.body.dataset.phase=p;document.body.classList.toggle('split',split());
   U.uReveal.value=(p==='walk'||p==='title'||p==='invite')?0:1;if(p==='title'||p==='invite')player.visible=false;else player.visible=true;
+  $('doneAsk').hidden=true;
   if(p!=='walk'){$('smog').hidden=true;$('smogFx').style.opacity=0;$('flash').style.opacity=0;if(window.bolt)bolt.visible=false}
   $('start').hidden=p!=='title';$('handoff').hidden=p!=='handoff';$('invite').hidden=p!=='invite';$('resultCard').hidden=p!=='result';
+  if(p==='invite')$('ctlNote').textContent=mob()||matchMedia('(pointer:coarse)').matches?'Hold anywhere on the sea to steer toward it · Tap the map button to check the chart':'WASD, arrow keys, or hold on screen to steer · Space opens the map';
   if(p==='invite')$('invTime').textContent=`Follow your friend’s map to reach the beacon in ${Math.round(MODES[gameMode].walk/60)} min.`;
   $('who').textContent=p==='draw'?'Player 1 · Draw the map':'Player 2 · Find the beacon';
-  sculptLook();resize();setSheet(split());if(p!=='walk')$('toast').hidden=true;drawUI();
+  sculptLook();resize();setSheet(split());showHint();if(p!=='walk')$('toast').hidden=true;drawUI();
 }
 function setSeed(sd){seed=sd;$('seedLbl').textContent=sd;try{location.hash='sea-'+sd}catch(_){}}
 function clearTrail(){if(trailMesh){scene.remove(trailMesh);trailMesh.geometry.dispose();trailMesh=null}trail=[]}
@@ -1842,7 +1936,7 @@ function showMenu(m){for(const id of['mMain','mMode','mP1','mLink'])$(id).hidden
 function newIsland(sd,m){setSeed(sd);buildWorld(sd);toTitle(m)}
 function startDraw(){items=[];redoStack=[];cur=null;tLeft=DRAW_TIME;resetOv();setTool('pen');setPhase('draw');redraw()}
 function endDraw(){cur=null;setPhase('handoff')}
-function startWalk(){clearTrail();reset();stormDeep=0;nextBolt=2;sunkBy='';resetZombies();dieT=0;dieHow='';exposure=0;smogWarned=false;trail=[[px,pz]];tLeft=MODES[gameMode].walk;hp=100;hullUI();setPhase('walk');hullUI();toast('Find the beacon with only the chart. Space opens it.',4)}
+function startWalk(){clearTrail();reset();stormDeep=0;nextBolt=2;sunkBy='';resetZombies();dieT=0;dieHow='';exposure=0;smogWarned=false;trail=[[px,pz]];tLeft=MODES[gameMode].walk;hp=100;hullUI();setPhase('walk');hullUI();toast(mob()?'Find the beacon with only the chart. Tap the map button to check it.':'Find the beacon with only the chart. Space opens it.',4)}
 function showResult(how){
   const found=how==='found';exposure=0;$('smog').hidden=true;$('smogFx').style.opacity=0;
   trail.push([px,pz]);
@@ -1908,9 +2002,12 @@ let quitT=0,exposure=0,smogWarned=false,hp=100,sunkBy='',bumpCd=0,boltT=0,nextBo
 function hullUI(){$('hpNum').textContent=Math.max(0,Math.round(hp));$('hpPill').classList.toggle('low',hp<35)}
 function damage(n,why,quiet){if(phase!=='walk'||dieT>0)return;hp-=n;if(!quiet)icons.hit=.45;hullUI();if(!quiet){const f=$('dangerFx');f.style.opacity=1;setTimeout(()=>{if(phase==='walk')f.style.opacity=0},180)}
   if(hp<=0){hp=0;hullUI();sunkBy=why;dieT=1;dieHow='sunk';toast('The hull gives way…',2)}}
-$('quitBtn').onclick=()=>{const b=$('quitBtn');if(b.classList.contains('arm')){clearTimeout(quitT);b.classList.remove('arm');b.textContent='✕';setSheet(false);toTitle();return}
-  b.classList.add('arm');b.textContent='Exit?';quitT=setTimeout(()=>{b.classList.remove('arm');b.textContent='✕'},4000)};
-$('startBtn').onclick=startDraw;
+// on phones the timer sits right of the ✕, so slide it over while the button reads "Exit?"
+const quitFit=()=>{const b=$('quitBtn'),t=$('tPill');if(document.body.classList.contains('mob')&&b.classList.contains('arm'))t.style.setProperty('left',(b.offsetLeft+b.offsetWidth+6)+'px','important');else t.style.removeProperty('left')};
+const quitOff=()=>{const b=$('quitBtn');b.classList.remove('arm');b.textContent='✕';quitFit()};
+$('quitBtn').onclick=()=>{const b=$('quitBtn');if(b.classList.contains('arm')){clearTimeout(quitT);quitOff();setSheet(false);toTitle();return}
+  b.classList.add('arm');b.textContent='Exit?';quitFit();quitT=setTimeout(quitOff,4000)};
+$('startBtn').onclick=()=>{startDraw();setTimeout(showHint,250)};
 $('playBtn').onclick=()=>showMenu('mMode');
 $('linkBtn').onclick=()=>{$('linkErr').hidden=true;$('linkIn').value='';showMenu('mLink')};
 document.querySelectorAll('.mBack[data-back]').forEach(b=>b.onclick=()=>showMenu(b.dataset.back));
@@ -1932,6 +2029,8 @@ $('loadBtn').onclick=()=>{const v=parseInt($('seedIn').value,10);if(v>0){newIsla
 $('seedIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('loadBtn').click()});
 
 function resize(){
+  document.body.classList.toggle('mob',mob());
+  if(phase==='draw'){const sp=split();if(sp!==document.body.classList.contains('split')){document.body.classList.toggle('split',sp);setSheet(sp||sheet.classList.contains('open'))}}
   if(phase==='result'){const sp=split();if(sp!==document.body.classList.contains('split')){document.body.classList.toggle('split',sp);setSheet(sp)}}
   if(phase==='walk'){const sd=sheet.classList.contains('open')&&wide();if(sd!==document.body.classList.contains('split'))document.body.classList.toggle('split',sd)}
   const w=view.clientWidth||innerWidth,h=view.clientHeight||innerHeight,spl=document.body.classList.contains('split');
@@ -2007,13 +2106,13 @@ function frame(now){
    sg.attributes.position.needsUpdate=true;sg.computeVertexNormals();
    refl.position.set(player.position.x,-player.position.y,player.position.z);refl.rotation.y=player.rotation.y;refl.scale.set(player.scale.x,-player.scale.y,player.scale.z);
    const rc=refl.userData.c;if(rc){rc.position.copy(rig.position);rc.rotation.copy(rig.rotation);rc.traverse(o=>{})}
-   refl.visible=phase==='walk'||phase==='handoff';
+   refl.visible=false;
    {const on=phase==='walk'||phase==='title'||phase==='invite';waves.visible=on;U.uWaveOn.value=on?1:0;U.uWC.value.set(Math.round(px/2)*2,Math.round(pz/2)*2,WAVE_HALF);for(const q of sinks)if(q.disc)q.disc.visible=!on}
    // wake
    if(phase==='walk'){const lt=wakeP[0];if(lt&&Math.hypot(lt.x-px,lt.z-pz)>6)wakeP.length=0;if(!wakeP[0]||Math.hypot(wakeP[0].x-px,wakeP[0].z-pz)>.9){wakeP.unshift({x:px,z:pz,yaw,v:boatV,t:now});if(wakeP.length>WAKE_N)wakeP.pop()}}
    const wp=wakeGeo.attributes.position.array,wa_=wakeGeo.attributes.aA.array;
-   for(let i=0;i<WAKE_N;i++){const q=wakeP[Math.min(i,wakeP.length-1)];if(!q){wa_[i*2]=wa_[i*2+1]=0;continue}const age=(now-q.t)/1000,w=(.35+age*.8)*charK(),nx=Math.cos(q.yaw),nz=-Math.sin(q.yaw);
-     const wy=waveJS(q.x,q.z,U.uTime.value)+.18;wp.set([q.x+nx*w,wy,q.z+nz*w,q.x-nx*w,wy,q.z-nz*w],i*6);const al=Math.max(0,.55-age*.18)*Math.min(1,q.v/6)*(i<wakeP.length?1:0);wa_[i*2]=wa_[i*2+1]=phase==='walk'?al:0}
+   for(let i=0;i<WAKE_N;i++){const q=wakeP[Math.min(i,wakeP.length-1)];if(!q){wa_[i*2]=wa_[i*2+1]=0;continue}const age=(now-q.t)/1000,w=(.35+age*.55)*charK(),nx=Math.cos(q.yaw),nz=-Math.sin(q.yaw);
+     const wy=waveJS(q.x,q.z,U.uTime.value)+.18;wp.set([q.x+nx*w,wy,q.z+nz*w,q.x-nx*w,wy,q.z-nz*w],i*6);const al=Math.max(0,.6-age*.5)*Math.min(1,q.v/6)*(i<wakeP.length&&i<16?1:0);wa_[i*2]=wa_[i*2+1]=phase==='walk'?al:0}
    wakeGeo.attributes.position.needsUpdate=true;wakeGeo.attributes.aA.needsUpdate=true;
    drizzle.visible=phase==='walk'||phase==='handoff'||phase==='title'||phase==='invite'}
   for(const q of lights)if(q.glow)q.glow.material.opacity=.65+.35*Math.sin(now/380+q.x);
@@ -2035,8 +2134,8 @@ function frame(now){
   if(phase==='walk'){
     if(dieT<=0)for(const q of sinks){const ex=q.x-px,ez=q.z-pz,d=Math.hypot(ex,ez);if(d>=q.R)continue;
       if(d<q.r){dieT=1.4;dieHow='sink';toast('Down the whirlpool…',2);break}
-      const pull=3.1*BOAT_V*Math.pow(1-d/q.R,1.6),st=Math.min(d,pull*dt),tx=-ez/d,tz=ex/d,orb=pull*.9*dt;px+=ex/d*st+tx*orb;pz+=ez/d*st+tz*orb;
-      {const k=Math.pow(1-d/q.R,1.1);let dy=Math.atan2(tx,tz)-yaw;dy=Math.atan2(Math.sin(dy),Math.cos(dy));yaw+=dy*Math.min(1,dt*3.5*k)}
+      const pull=1.9*BOAT_V*Math.pow(1-d/q.R,1.8),st=Math.min(d,pull*dt),tx=-ez/d,tz=ex/d,orb=pull*.7*dt;px+=ex/d*st+tx*orb;pz+=ez/d*st+tz*orb;
+      {const k=Math.pow(1-d/q.R,1.1);let dy=Math.atan2(tx,tz)-yaw;dy=Math.atan2(Math.sin(dy),Math.cos(dy));yaw+=dy*Math.min(1,dt*1.8*k)}
       if(d<q.R*.8&&!q.warned){q.warned=1;toast('The current is dragging you into the vortex. Turn away!',3)}}
     if(dieT>0){dieT-=dt;if(dieT<=0){dieT=0;showResult(dieHow)}}
   }
@@ -2057,8 +2156,8 @@ function frame(now){
   // camera: whole island from above, except while Player 2 walks
   if(phase==='walk'||phase==='title'||phase==='invite'){const W=view.clientWidth||1,H=view.clientHeight||1;if(!cam.view!==(W===visW&&H===visH)||(cam.view&&cam.view.enabled&&(cam.view.fullHeight!==visH||cam.view.width!==W))||Math.abs(cam.aspect-visW/visH)>1e-4)camBase()}
   if(phase==='walk'){
-    const pY=gy+30*zoom*FAR*charK(),pZ=pz+21*zoom*FAR*charK();
-    shift+=((sheet.classList.contains('open')&&!document.body.classList.contains('split')?16*zoom*charK():0)-shift)*Math.min(1,dt*6);
+    const MZ=document.body.classList.contains('mob')?1.4:1,pY=gy+30*zoom*FAR*MZ*charK(),pZ=pz+21*zoom*FAR*MZ*charK();
+    shift+=((sheet.classList.contains('open')&&!document.body.classList.contains('split')&&!document.body.classList.contains('mob')?16*zoom*charK():0)-shift)*Math.min(1,dt*6);
     look.set(px,gy+1,pz+shift);const k=snapCam?1:Math.min(1,dt*6);
     cam.position.x+=(px-cam.position.x)*k;cam.position.y+=(pY-cam.position.y)*k;cam.position.z+=(pZ+shift-cam.position.z)*k;cam.lookAt(look);snapCam=false;
   }else if(phase==='title'||phase==='invite'){
